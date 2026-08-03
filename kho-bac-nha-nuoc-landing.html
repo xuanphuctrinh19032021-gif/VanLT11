@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kho Bạc Nhà Nước — Dịch vụ công trực tuyến</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#081A2E;
+    --navy:#0E2A4A;
+    --navy-soft:#16385E;
+    --ivory:#F4EEDF;
+    --paper:#FBF9F2;
+    --ink:#1B2B3A;
+    --slate:#5E6E80;
+    --brass:#C7A44A;
+    --brass-soft:#E4CD8E;
+    --seal:#A6332A;
+    --seal-dark:#7E2620;
+    --line:rgba(199,164,74,0.28);
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .serif{font-family:'Source Serif 4',serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    background:var(--navy-deep);
+    color:var(--brass-soft);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.04em;
+  }
+  .topbar .wrap{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:8px;padding-bottom:8px;flex-wrap:wrap;gap:6px;
+  }
+
+  /* ---------- header ---------- */
+  header.site{
+    background:var(--navy);
+    border-bottom:1px solid rgba(199,164,74,.35);
+    position:sticky;top:0;z-index:50;
+  }
+  .navrow{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ivory);text-decoration:none;}
+  .brand-mark{
+    width:42px;height:42px;border-radius:50%;
+    border:1.5px solid var(--brass);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Source Serif 4',serif;font-weight:700;font-size:15px;
+    color:var(--brass-soft);
+    flex-shrink:0;
+  }
+  .brand-text .b1{font-family:'Source Serif 4',serif;font-size:17px;font-weight:600;letter-spacing:.01em;}
+  .brand-text .b2{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--brass-soft);text-transform:uppercase;}
+
+  nav.mainnav{display:flex;gap:32px;}
+  nav.mainnav a{
+    color:var(--ivory);text-decoration:none;font-size:14.5px;font-weight:500;
+    opacity:.88;padding-bottom:4px;border-bottom:1px solid transparent;
+  }
+  nav.mainnav a:hover{opacity:1;border-color:var(--brass);}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;font-size:14.5px;font-weight:600;
+    border-radius:var(--radius);text-decoration:none;cursor:pointer;
+    border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+    font-family:'Inter',sans-serif;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+  .btn-seal{background:var(--seal);color:#fff;box-shadow:0 4px 14px rgba(166,51,42,.35);}
+  .btn-seal:hover{background:var(--seal-dark);}
+  .btn-ghost-light{border-color:rgba(244,238,223,.55);color:var(--ivory);background:transparent;}
+  .btn-ghost-light:hover{border-color:var(--brass);color:var(--brass-soft);}
+  .btn-brass{background:transparent;border-color:var(--brass);color:var(--navy);}
+  .btn-brass:hover{background:var(--brass);}
+
+  .navcta{display:flex;gap:12px;align-items:center;}
+  .navcta .btn{padding:10px 18px;font-size:13.5px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 480px at 82% -10%, rgba(199,164,74,.16), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--ivory);
+    position:relative;
+    overflow:hidden;
+    padding:88px 0 64px;
+  }
+  .hero:before{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(180deg, rgba(244,238,223,.035) 0px, rgba(244,238,223,.035) 1px, transparent 1px, transparent 34px);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;
+    position:relative;z-index:2;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;
+    color:var(--brass-soft);text-transform:uppercase;margin:0 0 18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow:before{content:"";width:26px;height:1px;background:var(--brass);display:inline-block;}
+  h1.hero-title{
+    font-family:'Source Serif 4',serif;font-weight:600;
+    font-size:clamp(34px,4.4vw,56px);line-height:1.12;margin:0 0 22px;letter-spacing:-.01em;
+  }
+  h1.hero-title em{font-style:normal;color:var(--brass-soft);}
+  .hero-sub{font-size:16.5px;color:rgba(244,238,223,.82);max-width:520px;margin:0 0 34px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px;}
+
+  .stat-strip{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(199,164,74,.3);
+    padding-top:26px;gap:18px;
+  }
+  .stat-strip div{border-left:1px solid rgba(199,164,74,.3);padding-left:16px;}
+  .stat-strip .num{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--brass-soft);font-weight:600;}
+  .stat-strip .lbl{font-size:12.5px;color:rgba(244,238,223,.65);margin-top:4px;}
+
+  /* seal graphic */
+  .seal-wrap{display:flex;justify-content:center;align-items:center;position:relative;z-index:2;}
+  .seal-wrap:before{
+    content:"";position:absolute;width:min(420px,100%);aspect-ratio:1;
+    background:radial-gradient(circle, rgba(28,167,236,.35) 0%, rgba(28,167,236,.14) 45%, transparent 72%);
+    filter:blur(2px);
+    z-index:0;
+  }
+  .seal{
+    width:min(320px,90%);position:relative;z-index:1;
+    animation:stamp-in .85s cubic-bezier(.2,.9,.25,1.05) both;animation-delay:.15s;
+    filter:drop-shadow(0 0 22px rgba(28,167,236,.55)) drop-shadow(0 8px 30px rgba(0,0,0,.35));
+  }
+  @keyframes stamp-in{
+    0%{opacity:0;transform:scale(1.5) rotate(-14deg);}
+    60%{opacity:1;}
+    100%{opacity:1;transform:scale(1) rotate(-8deg);}
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:640px;margin:0 0 52px;}
+  .section-eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--seal);margin:0 0 14px;
+  }
+  h2.section-title{
+    font-family:'Source Serif 4',serif;font-size:clamp(26px,3vw,36px);
+    font-weight:600;margin:0 0 14px;color:var(--navy);letter-spacing:-.01em;
+  }
+  .section-desc{color:var(--slate);font-size:15.5px;max-width:560px;}
+
+  /* ---------- ledger pillars ---------- */
+  .ledger{background:var(--ivory);}
+  .ledger-row{
+    display:grid;grid-template-columns:70px 1fr 1.1fr;gap:32px;
+    padding:34px 0;border-top:1px solid var(--line);align-items:start;
+  }
+  .ledger-row:last-child{border-bottom:1px solid var(--line);}
+  .ledger-mark{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass);
+    padding-top:6px;letter-spacing:.05em;
+  }
+  .ledger-icon{
+    width:46px;height:46px;border:1.5px solid var(--brass);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--seal);
+    margin-bottom:16px;
+  }
+  .ledger-icon svg{width:22px;height:22px;}
+  .ledger-title{font-family:'Source Serif 4',serif;font-size:21px;font-weight:600;color:var(--navy);margin:0 0 8px;}
+  .ledger-copy{color:var(--slate);font-size:14.8px;margin:0 0 14px;}
+  .ledger-metrics{display:flex;gap:22px;flex-wrap:wrap;}
+  .ledger-metrics span{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--navy);background:rgba(199,164,74,.14);padding:5px 10px;border-radius:2px;}
+  .ledger-media{border:1px solid var(--line);background:#fff;padding:6px;box-shadow:0 10px 26px rgba(14,42,74,.08);}
+  .ledger-media img{width:100%;height:190px;object-fit:cover;}
+  .img-fallback{
+    width:100%;height:190px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--navy),var(--navy-soft));color:var(--brass-soft);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-align:center;padding:12px;
+  }
+
+  /* ---------- video mock ---------- */
+  .videosec{background:var(--navy-deep);color:var(--ivory);}
+  .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .video-player{
+    position:relative;border:1px solid rgba(199,164,74,.4);
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  .video-player .poster{width:100%;height:320px;object-fit:cover;filter:saturate(.85) brightness(.75);}
+  .video-player .poster-fallback{
+    width:100%;height:320px;
+    background:
+      repeating-linear-gradient(90deg, rgba(199,164,74,.08) 0 2px, transparent 2px 40px),
+      linear-gradient(160deg,var(--navy),#0a2038);
+    display:flex;align-items:flex-end;padding:20px;
+    color:var(--brass-soft);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;
+  }
+  .play-btn{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:74px;height:74px;border-radius:50%;background:rgba(244,238,223,.95);
+    border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:0 8px 24px rgba(0,0,0,.4);
+  }
+  .play-btn svg{width:24px;height:24px;fill:var(--navy);margin-left:3px;}
+  .play-btn:hover{background:var(--brass-soft);}
+  .video-tag{
+    position:absolute;bottom:16px;left:16px;background:var(--seal);color:#fff;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;
+    padding:5px 10px;border-radius:2px;text-transform:uppercase;
+  }
+  .video-caption{font-size:12.5px;color:rgba(244,238,223,.6);margin-top:12px;font-family:'IBM Plex Mono',monospace;}
+  .video-copy p{color:rgba(244,238,223,.78);font-size:15.5px;}
+  .checklist{list-style:none;margin:26px 0 0;padding:0;}
+  .checklist li{
+    display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(199,164,74,.22);
+    font-size:14.5px;color:rgba(244,238,223,.86);
+  }
+  .checklist li:before{content:"✓";color:var(--brass-soft);font-weight:700;}
+
+  /* mock dashboard animation shown after clicking play */
+  .dash-mock{display:none;width:100%;height:320px;background:#0a2038;border:1px solid rgba(199,164,74,.4);position:relative;overflow:hidden;padding:22px;}
+  .dash-mock.active{display:block;}
+  .dash-row{height:9px;background:linear-gradient(90deg,var(--brass-soft),transparent);border-radius:2px;margin-bottom:14px;animation:grow 1.6s ease-in-out infinite alternate;}
+  .dash-row:nth-child(2){width:70%;animation-delay:.2s;}
+  .dash-row:nth-child(3){width:85%;animation-delay:.4s;}
+  .dash-row:nth-child(4){width:55%;animation-delay:.6s;}
+  @keyframes grow{from{width:20%;}to{width:90%;}}
+
+  /* ---------- support section ---------- */
+  .support{background:var(--paper);}
+  .support-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .support-media{position:relative;}
+  .support-media img{width:100%;height:380px;object-fit:cover;border:1px solid var(--line);}
+  .support-media .img-fallback{height:380px;}
+  .support-badge{
+    position:absolute;bottom:-22px;left:-22px;background:var(--navy);color:var(--ivory);
+    padding:18px 22px;border:1px solid var(--brass);box-shadow:0 10px 30px rgba(14,42,74,.25);
+  }
+  .support-badge .n{font-family:'IBM Plex Mono',monospace;font-size:26px;color:var(--brass-soft);font-weight:600;}
+  .support-badge .l{font-size:11.5px;color:rgba(244,238,223,.7);margin-top:2px;}
+  .contact-methods{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;}
+  .cmethod{border:1px solid var(--line);padding:18px;background:#fff;}
+  .cmethod .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--seal);text-transform:uppercase;margin-bottom:8px;}
+  .cmethod .v{font-family:'Source Serif 4',serif;font-size:18px;color:var(--navy);}
+
+  /* ---------- form / nộp phạt ---------- */
+  .finesec{background:var(--navy);color:var(--ivory);position:relative;}
+  .finesec:before{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(180deg, rgba(244,238,223,.03) 0px, rgba(244,238,223,.03) 1px, transparent 1px, transparent 34px);
+  }
+  .fine-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;position:relative;z-index:2;}
+  .fine-copy .section-eyebrow{color:var(--brass-soft);}
+  .fine-copy h2{color:var(--ivory);}
+  .fine-copy p{color:rgba(244,238,223,.78);font-size:15.5px;}
+  .fine-notice{
+    margin-top:24px;border-left:2px solid var(--seal);padding:14px 18px;
+    background:rgba(166,51,42,.12);font-size:13.5px;color:rgba(244,238,223,.85);
+  }
+  .fine-steps{margin-top:28px;}
+  .fine-steps div{display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(199,164,74,.2);font-size:13.5px;color:rgba(244,238,223,.8);}
+  .fine-steps .st{font-family:'IBM Plex Mono',monospace;color:var(--brass-soft);flex-shrink:0;}
+  .fine-address{
+    margin-top:18px;display:flex;gap:14px;align-items:flex-start;
+    border:1px solid rgba(199,164,74,.3);background:rgba(244,238,223,.04);
+    padding:16px 18px;
+  }
+  .fa-icon{
+    width:36px;height:36px;border-radius:50%;flex-shrink:0;
+    border:1.5px solid var(--brass);display:flex;align-items:center;justify-content:center;
+    color:var(--brass-soft);
+  }
+  .fa-icon svg{width:18px;height:18px;}
+  .fa-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-soft);margin-bottom:6px;}
+  .fa-value{font-size:14.5px;color:var(--ivory);line-height:1.5;}
+  .fa-hours{font-size:12.5px;color:rgba(244,238,223,.6);margin-top:6px;}
+
+  .fine-qr{
+    margin-top:14px;display:flex;gap:16px;align-items:center;
+    border:1px solid rgba(199,164,74,.3);background:rgba(244,238,223,.04);
+    padding:16px 18px;
+  }
+  .qr-box{
+    width:88px;height:88px;flex-shrink:0;background:var(--ivory);
+    border:1.5px solid var(--brass);padding:6px;
+  }
+  .qr-box img{width:100%;height:100%;object-fit:contain;}
+  .qr-fallback{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;color:var(--navy);font-size:13px;letter-spacing:.1em;
+  }
+
+  form.fine-form{background:var(--paper);color:var(--ink);padding:36px;border:1px solid var(--brass);box-shadow:0 24px 60px rgba(0,0,0,.35);}
+  form.fine-form h3{font-family:'Source Serif 4',serif;font-size:20px;margin:0 0 6px;color:var(--navy);}
+  form.fine-form .sub{font-size:13px;color:var(--slate);margin:0 0 24px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:7px;letter-spacing:.02em;}
+  .field input,.field select{
+    width:100%;padding:11px 12px;border:1px solid #c9c2ac;background:#fff;
+    font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);border-radius:2px;
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--seal);outline-offset:1px;border-color:var(--seal);}
+  .field-hint{font-size:11.5px;color:var(--slate);margin-top:5px;}
+  .form-submit{width:100%;justify-content:center;margin-top:8px;font-size:15px;padding:14px;}
+  .form-status{margin-top:14px;font-size:13px;font-family:'IBM Plex Mono',monospace;display:none;}
+  .form-status.show{display:block;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy-deep);color:rgba(244,238,223,.7);padding:56px 0 26px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(199,164,74,.2);}
+  .foot-brand .brand{margin-bottom:14px;}
+  .foot-brand p{font-size:13.5px;color:rgba(244,238,223,.55);max-width:280px;}
+  .foot-col h4{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-soft);margin:0 0 16px;}
+  .foot-col a{display:block;font-size:13.5px;color:rgba(244,238,223,.7);text-decoration:none;margin-bottom:10px;}
+  .foot-col a:hover{color:var(--brass-soft);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:22px;font-size:12px;color:rgba(244,238,223,.45);flex-wrap:wrap;gap:10px;}
+  .disclaimer{
+    background:rgba(199,164,74,.08);border:1px dashed rgba(199,164,74,.4);
+    padding:14px 18px;font-size:12.5px;color:rgba(244,238,223,.7);margin-top:26px;
+  }
+
+  @media (max-width:900px){
+    .hero-grid,.video-grid,.support-grid,.fine-grid{grid-template-columns:1fr;}
+    .seal-wrap{order:-1;}
+    .stat-strip{grid-template-columns:repeat(2,1fr);}
+    nav.mainnav{display:none;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .ledger-row{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .support-badge{position:static;margin-top:16px;display:inline-block;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>ĐƯỜNG DÂY NÓNG 24/7: 1900 8686 · hotro@khobac.gov.vn</span>
+    <span>MÃ TRA CỨU GIAO DỊCH · KBNN-VN</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap navrow">
+    <a class="brand" href="#top">
+      <span class="brand-mark">KB</span>
+      <span class="brand-text">
+        <span class="b1" style="display:block;">Kho Bạc Nhà Nước</span>
+        <span class="b2">Dịch vụ công trực tuyến</span>
+      </span>
+    </a>
+    <nav class="mainnav">
+      <a href="#nangluc">Vì sao chọn chúng tôi</a>
+      <a href="#video">Cách vận hành</a>
+      <a href="#hotro">Hỗ trợ</a>
+      <a href="#nopphat">Nộp phạt</a>
+    </nav>
+    <div class="navcta">
+      <a href="#nopphat" class="btn btn-seal">Nộp phạt ngay</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Cổng dịch vụ công · Kho bạc Nhà nước</p>
+      <h1 class="hero-title">Kho bạc số —<br><em>minh bạch từng đồng,</em><br>vận hành từng giây.</h1>
+      <p class="hero-sub">Nền tảng xử lý thu, chi và nộp phạt hành chính được vận hành bởi hệ thống ổn định bậc nhất, đội ngũ hỗ trợ túc trực 24/7 và quy trình công khai minh bạch ở từng bước.</p>
+      <div class="hero-actions">
+        <a href="#nopphat" class="btn btn-seal">Nộp phạt trực tuyến</a>
+        <a href="#nangluc" class="btn btn-ghost-light">Tìm hiểu hệ thống</a>
+      </div>
+      <div class="stat-strip">
+        <div><div class="num">99.98%</div><div class="lbl">Thời gian hoạt động hệ thống</div></div>
+        <div><div class="num">&lt;30s</div><div class="lbl">Thời gian phản hồi hỗ trợ</div></div>
+        <div><div class="num">24/7</div><div class="lbl">Trực tuyến kể cả ngày lễ</div></div>
+        <div><div class="num">63/63</div><div class="lbl">Tỉnh, thành kết nối dữ liệu</div></div>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <svg class="seal" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="sealArc" d="M 150 150 m -118 0 a 118 118 0 1 1 236 0 a 118 118 0 1 1 -236 0" />
+        </defs>
+        <circle cx="150" cy="150" r="140" fill="none" stroke="#1CA7EC" stroke-width="2" opacity="0.85"/>
+        <circle cx="150" cy="150" r="118" fill="none" stroke="#1CA7EC" stroke-width="1.5" opacity="0.85"/>
+        <circle cx="150" cy="150" r="92" fill="none" stroke="#1CA7EC" stroke-width="1" opacity="0.6"/>
+        <text fill="#1CA7EC" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="3">
+          <textPath href="#sealArc" startOffset="2%">AN TOÀN · MINH BẠCH · CHÍNH XÁC ·</textPath>
+        </text>
+        <g font-family="Source Serif 4, serif" fill="#1CA7EC" text-anchor="middle">
+          <text x="150" y="130" font-size="20" font-weight="600">KHO BẠC</text>
+          <text x="150" y="160" font-size="20" font-weight="600">NHÀ NƯỚC</text>
+          <text x="150" y="188" font-size="11" font-family="IBM Plex Mono, monospace" letter-spacing="2">DỊCH VỤ CÔNG</text>
+        </g>
+        <line x1="80" y1="205" x2="220" y2="205" stroke="#1CA7EC" stroke-width="1" opacity="0.6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="ledger" id="nangluc">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="section-eyebrow">Vì sao chọn kho bạc số</p>
+      <h2 class="section-title">Ba cam kết cốt lõi</h2>
+      <p class="section-desc">Mỗi dòng dưới đây là một cam kết vận hành — được ghi nhận và đo lường như một khoản mục trong sổ cái, không phải một lời quảng cáo suông.</p>
+    </div>
+
+    <div class="ledger-row">
+      <div class="ledger-mark">01 · HT</div>
+      <div>
+        <div class="ledger-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M4 9h2M4 15h2M18 9h2M18 15h2M9 4v2M15 4v2M9 18v2M15 18v2"/></svg>
+        </div>
+        <h3 class="ledger-title">Hệ thống thông minh, ổn định bậc nhất</h3>
+        <p class="ledger-copy">Hạ tầng phân tán nhiều trung tâm dữ liệu, tự động cân tải và phát hiện bất thường theo thời gian thực, đảm bảo hệ thống không gián đoạn ngay cả trong giờ cao điểm quyết toán ngân sách.</p>
+        <div class="ledger-metrics">
+          <span>Uptime 99.98%</span>
+          <span>Giám sát AI theo thời gian thực</span>
+          <span>Dự phòng đa trung tâm dữ liệu</span>
+        </div>
+      </div>
+      <div class="ledger-media">
+        <img src="https://images.pexels.com/photos/1181677/pexels-photo-1181677.jpeg?auto=compress&cs=tinysrgb&w=800"
+             alt="Trung tâm dữ liệu vận hành hệ thống"
+             onerror="this.parentElement.innerHTML='&lt;div class=&quot;img-fallback&quot;&gt;HỆ THỐNG VẬN HÀNH 24/7&lt;/div&gt;'">
+      </div>
+    </div>
+
+    <div class="ledger-row">
+      <div class="ledger-mark">02 · HT</div>
+      <div>
+        <div class="ledger-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 0 1 18 0"/><path d="M21 12v5a2 2 0 0 1-2 2h-1"/><rect x="3" y="12" width="4" height="6" rx="1"/><rect x="17" y="12" width="4" height="6" rx="1"/></svg>
+        </div>
+        <h3 class="ledger-title">Hỗ trợ bậc nhất, có mặt 24/7</h3>
+        <p class="ledger-copy">Đường dây nóng, trò chuyện trực tuyến và trợ lý ảo trực toàn thời gian, kể cả ngày nghỉ lễ. Mọi yêu cầu được tiếp nhận và phân luồng tới đúng cán bộ chuyên trách trong chưa đầy một phút.</p>
+        <div class="ledger-metrics">
+          <span>Phản hồi trung bình &lt;30 giây</span>
+          <span>Đa kênh: điện thoại · chat · email</span>
+          <span>Trực cả ngày lễ, cuối tuần</span>
+        </div>
+      </div>
+      <div class="ledger-media">
+        <img src="https://images.pexels.com/photos/7709179/pexels-photo-7709179.jpeg?auto=compress&cs=tinysrgb&w=800"
+             alt="Nhân viên hỗ trợ trực tuyến"
+             onerror="this.parentElement.innerHTML='&lt;div class=&quot;img-fallback&quot;&gt;HỖ TRỢ TRỰC TUYẾN 24/7&lt;/div&gt;'">
+      </div>
+    </div>
+
+    <div class="ledger-row">
+      <div class="ledger-mark">03 · HT</div>
+      <div>
+        <div class="ledger-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3 class="ledger-title">Minh bạch và nhanh chóng trong mọi quy trình</h3>
+        <p class="ledger-copy">Mỗi giao dịch được cấp mã tra cứu công khai, ghi nhận thời gian xử lý theo từng bước và không thể chỉnh sửa ngược. Người dân, tổ chức có thể theo dõi hồ sơ của mình mọi lúc, không cần trung gian.</p>
+        <div class="ledger-metrics">
+          <span>Mã tra cứu cho mọi giao dịch</span>
+          <span>Rút ngắn xử lý từ ngày xuống phút</span>
+          <span>Nhật ký thao tác công khai</span>
+        </div>
+      </div>
+      <div class="ledger-media">
+        <img src="https://images.pexels.com/photos/6863183/pexels-photo-6863183.jpeg?auto=compress&cs=tinysrgb&w=800"
+             alt="Xử lý hồ sơ minh bạch, nhanh chóng"
+             onerror="this.parentElement.innerHTML='&lt;div class=&quot;img-fallback&quot;&gt;MINH BẠCH · NHANH CHÓNG&lt;/div&gt;'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="videosec" id="video">
+  <div class="wrap video-grid">
+    <div class="video-copy">
+      <p class="section-eyebrow" style="color:var(--brass-soft);">Xem cách hệ thống vận hành</p>
+      <h2 class="section-title" style="color:var(--ivory);">Một giao dịch, được theo dõi từ giây đầu tiên</h2>
+      <p>Video minh họa dưới đây mô phỏng hành trình của một khoản nộp ngân sách — từ lúc khởi tạo, đối soát tự động, đến khi biên lai điện tử được phát hành.</p>
+      <ul class="checklist">
+        <li>Khởi tạo và xác thực hồ sơ tức thời</li>
+        <li>Đối soát tự động với ngân hàng liên kết</li>
+        <li>Phát hành biên lai điện tử có mã tra cứu</li>
+      </ul>
+    </div>
+    <div>
+      <div class="video-player" id="videoPlayer">
+        <img class="poster" src="https://images.pexels.com/photos/669619/pexels-photo-669619.jpeg?auto=compress&cs=tinysrgb&w=900"
+             alt="Poster video minh họa quy trình xử lý giao dịch"
+             onerror="this.outerHTML='&lt;div class=&quot;poster-fallback&quot;&gt;XEM VIDEO MINH HỌA QUY TRÌNH&lt;/div&gt;'">
+        <div class="dash-mock" id="dashMock">
+          <div class="dash-row"></div><div class="dash-row"></div><div class="dash-row"></div><div class="dash-row"></div>
+        </div>
+        <span class="video-tag">Video minh họa</span>
+        <button class="play-btn" id="playBtn" aria-label="Phát video minh họa">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <p class="video-caption">00:42 · Video mô phỏng, không phải giao dịch thật</p>
+    </div>
+  </div>
+</section>
+
+<section class="support" id="hotro">
+  <div class="wrap support-grid">
+    <div class="support-media">
+      <img src="https://images.pexels.com/photos/4342352/pexels-photo-4342352.jpeg?auto=compress&cs=tinysrgb&w=900"
+           alt="Đội ngũ hỗ trợ trực tuyến 24/7"
+           onerror="this.outerHTML='&lt;div class=&quot;img-fallback&quot; style=&quot;height:380px;&quot;&gt;ĐỘI NGŨ HỖ TRỢ 24/7&lt;/div&gt;'">
+      <div class="support-badge">
+        <div class="n">24/7</div>
+        <div class="l">Trực hỗ trợ, kể cả<br>ngày lễ &amp; cuối tuần</div>
+      </div>
+    </div>
+    <div>
+      <p class="section-eyebrow">Đội ngũ luôn sẵn sàng</p>
+      <h2 class="section-title">Không để bất kỳ thắc mắc nào chờ quá một phút</h2>
+      <p class="section-desc">Dù là tra cứu số dư ngân sách hay hướng dẫn nộp phạt hành chính, mọi kênh liên hệ đều được cán bộ trực tiếp hoặc trợ lý ảo tiếp nhận ngay lập tức.</p>
+      <div class="contact-methods">
+        <div class="cmethod"><div class="k">Đường dây nóng</div><div class="v">1900 8686</div></div>
+        <div class="cmethod"><div class="k">Trò chuyện trực tuyến</div><div class="v">Chat 24/7</div></div>
+        <div class="cmethod"><div class="k">Email hỗ trợ</div><div class="v">hotro@khobac.gov.vn</div></div>
+        <div class="cmethod"><div class="k">Thời gian phản hồi</div><div class="v">&lt; 30 giây</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="finesec" id="nopphat">
+  <div class="wrap fine-grid">
+    <div class="fine-copy">
+      <p class="section-eyebrow">Nộp phạt vi phạm hành chính</p>
+      <h2 class="section-title">Nộp phạt trực tuyến trong ba bước</h2>
+      <p>Nhập thông tin biên bản, xác nhận số tiền và hoàn tất thanh toán qua ngân hàng liên kết — biên lai điện tử được gửi ngay sau khi giao dịch thành công.</p>
+
+      <div class="fine-steps">
+        <div><span class="st">01</span><span>Nhập số biên bản / quyết định xử phạt và thông tin cá nhân.</span></div>
+        <div><span class="st">02</span><span>Hệ thống đối soát và hiển thị số tiền cần nộp.</span></div>
+        <div><span class="st">03</span><span>Thanh toán qua ngân hàng liên kết, nhận biên lai điện tử tức thì.</span></div>
+      </div>
+
+      <div class="fine-notice">
+        Mọi khoản nộp phạt đều được cấp mã tra cứu công khai và có thể kiểm tra trạng thái xử lý bất kỳ lúc nào trên cổng dịch vụ công.
+      </div>
+
+      <div class="fine-address">
+        <div class="fa-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        </div>
+        <div>
+          <div class="fa-label">Địa chỉ nộp phạt trực tiếp</div>
+          <div class="fa-value">Kho bạc Nhà nước — số 32 Cát Linh, phường Cát Linh, quận Đống Đa, TP. Hà Nội</div>
+          <div class="fa-hours">Giờ làm việc: Thứ 2 – Thứ 6, 7:30 – 11:30 &amp; 13:30 – 17:00</div>
+        </div>
+      </div>
+
+      <div class="fine-qr">
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=0E2A4A&bgcolor=F4EEDF&data=https://khobac.gov.vn/nopphat?ma=DEMO-KBNN"
+               alt="Mã QR thanh toán nộp phạt"
+               onerror="this.parentElement.innerHTML='&lt;div class=&quot;qr-fallback&quot;&gt;QR&lt;/div&gt;'">
+        </div>
+        <div>
+          <div class="fa-label">Quét mã để thanh toán nhanh</div>
+          <div class="fa-value">Dùng ứng dụng ngân hàng hoặc ví điện tử quét mã QR để tự động điền số biên bản và số tiền cần nộp.</div>
+          <div class="fa-hours">Mã có hiệu lực trong 15 phút kể từ khi tạo</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="fine-form" id="fineForm">
+      <h3>Thông tin nộp phạt</h3>
+      <p class="sub">Đây là biểu mẫu minh họa cho trang giới thiệu — chưa kết nối cổng thanh toán thật.</p>
+
+      <div class="field">
+        <label for="bienban">Số biên bản / quyết định xử phạt</label>
+        <input type="text" id="bienban" name="bienban" placeholder="VD: 123/QĐ-XPHC" required>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="hoten">Họ và tên người nộp</label>
+          <input type="text" id="hoten" name="hoten" placeholder="Nguyễn Văn A" required>
+        </div>
+        <div class="field">
+          <label for="cccd">Số CCCD / CMND</label>
+          <input type="text" id="cccd" name="cccd" placeholder="0xx xxx xxxxx" required>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="sotien">Số tiền phạt (VNĐ)</label>
+          <input type="number" id="sotien" name="sotien" placeholder="500.000" required>
+        </div>
+        <div class="field">
+          <label for="coquan">Cơ quan ra quyết định</label>
+          <input type="text" id="coquan" name="coquan" placeholder="VD: CSGT Quận 1">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="nganhang">Ngân hàng thanh toán</label>
+        <select id="nganhang" name="nganhang">
+          <option>Vietcombank</option>
+          <option>BIDV</option>
+          <option>VietinBank</option>
+          <option>Agribank</option>
+          <option>Ví điện tử liên kết</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="email">Email nhận biên lai điện tử</label>
+        <input type="email" id="email" name="email" placeholder="ban@email.com" required>
+        <div class="field-hint">Biên lai và mã tra cứu sẽ được gửi tới email này.</div>
+      </div>
+
+      <button type="submit" class="btn btn-seal form-submit">Xác nhận nộp phạt</button>
+      <div class="form-status" id="formStatus"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark">KB</span>
+          <span class="brand-text">
+            <span class="b1" style="display:block;color:var(--ivory);">Kho Bạc Nhà Nước</span>
+            <span class="b2">Dịch vụ công trực tuyến</span>
+          </span>
+        </a>
+        <p>Cổng dịch vụ công phục vụ thu, chi ngân sách và nộp phạt hành chính — vận hành ổn định, minh bạch, hỗ trợ 24/7.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Dịch vụ</h4>
+        <a href="#nopphat">Nộp phạt trực tuyến</a>
+        <a href="#nangluc">Tra cứu giao dịch</a>
+        <a href="#video">Hướng dẫn quy trình</a>
+      </div>
+      <div class="foot-col">
+        <h4>Hỗ trợ</h4>
+        <a href="#hotro">Đường dây nóng 1900 8686</a>
+        <a href="#hotro">Chat trực tuyến</a>
+        <a href="#hotro">Câu hỏi thường gặp</a>
+      </div>
+      <div class="foot-col">
+        <h4>Liên hệ</h4>
+        <a>32 Cát Linh, Đống Đa, Hà Nội</a>
+        <a>hotro@khobac.gov.vn</a>
+        <a>Thứ 2 – Chủ nhật, 24/7</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      ⚠ Đây là trang minh họa (mockup) cho mục đích trình bày thiết kế, không phải hệ thống giao dịch chính thức của Kho bạc Nhà nước. Biểu mẫu không gửi hoặc lưu trữ dữ liệu thật.
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Kho Bạc Nhà Nước — Trang minh họa dịch vụ công.</span>
+      <span class="mono">KBNN-DEMO-v1</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const playBtn = document.getElementById('playBtn');
+  const dashMock = document.getElementById('dashMock');
+  const poster = document.querySelector('#videoPlayer .poster, #videoPlayer .poster-fallback');
+  playBtn.addEventListener('click', () => {
+    const active = dashMock.classList.toggle('active');
+    if(poster) poster.style.display = active ? 'none' : 'block';
+    playBtn.style.display = active ? 'none' : 'flex';
+    if(active){
+      setTimeout(()=>{
+        dashMock.classList.remove('active');
+        if(poster) poster.style.display='block';
+        playBtn.style.display='flex';
+      }, 4000);
+    }
+  });
+
+  document.getElementById('fineForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const status = document.getElementById('formStatus');
+    status.textContent = '✓ Đã ghi nhận thông tin minh họa. Đây là bản demo, chưa xử lý thanh toán thật.';
+    status.style.color = '#7E2620';
+    status.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
